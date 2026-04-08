@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link In Bio - Build Your Web3 Presence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1e40af;
+            --bg: #0f172a;
+            --surface: #1a2847;
+            --border: #334155;
+            --text: #f1f5f9;
+            --text-muted: #cbd5e1;
+            --timing: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeInUp 0.8s var(--timing);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            animation: scaleIn 0.8s var(--timing);
+            border: 2px solid var(--border);
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-image.empty {
+            font-size: 48px;
+        }
+
+        .profile-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: linear-gradient(45deg, transparent 30%, rgba(59, 130, 246, 0.1) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            animation: fadeInUp 0.8s var(--timing) 0.1s both;
+        }
+
+        .title {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            animation: fadeInUp 0.8s var(--timing) 0.2s both;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #a1a1a1;
+            max-width: 300px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 0.8s var(--timing) 0.3s both;
+        }
+
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 280px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s var(--timing) 0.4s both;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            transition: all 0.3s var(--timing);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .link-btn:hover {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.15);
+        }
+
+        .link-btn:hover::before {
+            left: 100%;
+        }
+
+        .link-icon {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .cta-section {
+            margin-top: 48px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+            animation: fadeInUp 0.8s var(--timing) 0.5s both;
+        }
+
+        .cta-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s var(--timing);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(59, 130, 246, 0.4);
+        }
+
+        .cta-btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .footer {
+            text-align: center;
+            padding-top: 48px;
+            margin-top: 48px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-muted);
+            animation: fadeInUp 0.8s var(--timing) 0.6s both;
+        }
+
+        .builder-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            animation: fadeIn 0.3s var(--timing);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .builder-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .builder-modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s var(--timing);
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .builder-modal h2 {
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s var(--timing);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .link-item {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .link-item input {
+            flex: 1;
+        }
+
+        .link-item button {
+            padding: 10px 12px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 6px;
+            color: #ef4444;
+            cursor: pointer;
+            transition: all 0.2s var(--timing);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .link-item button:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+
+        .add-link-btn {
+            padding: 10px 16px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px dashed var(--primary);
+            border-radius: 6px;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s var(--timing);
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .add-link-btn:hover {
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s var(--timing);
+            font-size: 14px;
+        }
+
+        .modal-actions .save-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .modal-actions .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .modal-actions .cancel-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .modal-actions .cancel-btn:hover {
+            background: var(--border);
+        }
+
+        .edit-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s var(--timing);
+            z-index: 999;
+        }
+
+        .edit-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px rgba(59, 130, 246, 0.4);
+        }
+
+        .edit-btn:active {
+            transform: scale(0.95);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s var(--timing);
+            font-size: 20px;
+        }
+
+        .close-btn:hover {
+            background: var(--surface);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        @media (max-width: 640px) {
+            .name {
+                font-size: 28px;
+            }
+
+            .title {
+                font-size: 14px;
+            }
+
+            .tagline {
+                font-size: 13px;
+            }
+
+            .profile-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .builder-modal {
+                padding: 24px;
+                margin: 20px;
+            }
+
+            .edit-btn {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+                bottom: 16px;
+                right: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="profile-image" id="profileImage">
+                <span class="empty">🎯</span>
+            </div>
+
+            <h1 class="name" id="displayName">Eduek Sampson</h1>
+            <p class="title" id="displayTitle">Web3 Content Creator & Product Manager</p>
+            <p class="tagline" id="displayTagline">Building the future of decentralized tech at NodeOps</p>
+
+            <div class="links-container" id="linksContainer">
+                <a href="https://nodeops.io" target="_blank" rel="noopener noreferrer" class="link-btn">
+                    <span class="link-icon">🔗</span>
+                    <span>NodeOps</span>
+                </a>
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+                    <span class="link-icon">𝕏</span>
+                    <span>Twitter / X</span>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+                    <span class="link-icon">💼</span>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://portfolio.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+                    <span class="link-icon">✨</span>
+                    <span>Portfolio</span>
+                </a>
+            </div>
+
+            <div class="cta-section">
+                <p class="cta-text">Ready to collaborate?</p>
+                <a href="mailto:hello@eduek.com" class="cta-btn">Work with me</a>
+            </div>
+
+            <div class="footer">
+                <p>Made with ❤️ using Link In Bio</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Builder Modal -->
+    <div class="builder-overlay" id="builderOverlay">
+        <div class="builder-modal">
+            <button class="close-btn" id="closeBuilder">×</button>
+            <h2>Customize Your Bio</h2>
+
+            <form id="bioForm">
+                <div class="form-group">
+                    <label for="profileImageUrl">Profile Image URL</label>
+                    <input type="url" id="profileImageUrl" placeholder="https://example.com/image.jpg">
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="Your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobTitle">Title / Role</label>
+                    <input type="text" id="jobTitle" placeholder="e.g., Web3 Founder & Developer">
+                </div>
+
+                <div class="form-group">
+                    <label for="tagline">Tagline</label>
+                    <textarea id="tagline" placeholder="A short description about you or your work"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Links</label>
+                    <div class="links-list" id="linksList"></div>
+                    <button type="button" class="add-link-btn" id="addLinkBtn">+ Add Link</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="ctaEmail">CTA Email Address</label>
+                    <input type="email" id="ctaEmail" placeholder="your@email.com" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="save-btn">Save & Preview</button>
+                    <button type="button" class="cancel-btn" id="cancelBuilder">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Button -->
+    <button class="edit-btn" id="editBtn" title="Customize your bio">✏️</button>
+
+    <script>
+        const STORAGE_KEY = 'linkInBioData';
+        const DEFAULT_DATA = {
+            profileImageUrl: '',
+            fullName: 'Eduek Sampson',
+            jobTitle: 'Web3 Content Creator & Product Manager',
+            tagline: 'Building the future of decentralized tech at NodeOps',
+            links: [
+                { label: 'NodeOps', url: 'https://nodeops.io', icon: '🔗' },
+                { label: 'Twitter / X', url: 'https://twitter.com', icon: '𝕏' },
+                { label: 'LinkedIn', url: 'https://linkedin.com', icon: '💼' },
+                { label: 'Portfolio', url: 'https://portfolio.com', icon: '✨' }
+            ],
+            ctaEmail: 'hello@eduek.com'
+        };
+
+        let currentData = { ...DEFAULT_DATA };
+
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    currentData = JSON.parse(saved);
+                } catch (e) {
+                    currentData = { ...DEFAULT_DATA };
+                }
+            }
+            renderProfile();
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(currentData));
+        }
+
+        function renderProfile() {
+            document.getElementById('displayName').textContent = currentData.fullName;
+            document.getElementById('displayTitle').textContent = currentData.jobTitle;
+            document.getElementById('displayTagline').textContent = currentData.tagline;
+
+            const profileImage = document.getElementById('profileImage');
+            if (currentData.profileImageUrl) {
+                profileImage.innerHTML = `<img src="${currentData.profileImageUrl}" alt="${currentData.fullName}">`;
+            } else {
+                profileImage.innerHTML = '<span class="empty">🎯</span>';
+            }
+
+            const linksContainer = document.getElementById('linksContainer');
+            linksContainer.innerHTML = currentData.links
+                .map(link => `
+                    <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="link-btn">
+                        <span class="link-icon">${link.icon}</span>
+                        <span>${link.label}</span>
+                    </a>
+                `)
+                .join('');
+
+            const ctaBtn = document.querySelector('.cta-btn');
+            ctaBtn.href = `mailto:${currentData.ctaEmail}`;
+        }
+
+        function populateForm() {
+            document.getElementById('profileImageUrl').value = currentData.profileImageUrl;
+            document.getElementById('fullName').value = currentData.fullName;
+            document.getElementById('jobTitle').value = currentData.jobTitle;
+            document.getElementById('tagline').value = currentData.tagline;
+            document.getElementById('ctaEmail').value = currentData.ctaEmail;
+
+            const linksList = document.getElementById('linksList');
+            linksList.innerHTML = currentData.links
+                .map((link, index) => `
+                    <div class="link-item">
+                        <input type="text" placeholder="Label" value="${link.label}" class="link-label" data-index="${index}">
+                        <input type="url" placeholder="URL" value="${link.url}" class="link-url" data-index="${index}">
+                        <input type="text" placeholder="Icon" value="${link.icon}" class="link-icon-input" data-index="${index}" style="max-width: 60px;">
+                        <button type="button" class="delete-link" data-index="${index}">Delete</button>
+                    </div>
+                `)
+                .join('');
+
+            document.querySelectorAll('.delete-link').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    currentData.links.splice(index, 1);
+                    populateForm();
+                });
+            });
+        }
+
+        const builderOverlay = document.getElementById('builderOverlay');
+        const editBtn = document.getElementById('editBtn');
+        const closeBuilder = document.getElementById('closeBuilder');
+        const cancelBuilder = document.getElementById('cancelBuilder');
+        const bioForm = document.getElementById('bioForm');
+        const addLinkBtn = document.getElementById('addLinkBtn');
+
+        editBtn.addEventListener('click', () => {
+            populateForm();
+            builderOverlay.classList.add('active');
+        });
+
+        closeBuilder.addEventListener('click', () => {
+            builderOverlay.classList.remove('active');
+        });
+
+        cancelBuilder.addEventListener('click', () => {
+            builderOverlay.classList.remove('active');
+        });
+
+        builderOverlay.addEventListener('click', (e) => {
+            if (e.target === builderOverlay) {
+                builderOverlay.classList.remove('active');
+            }
+        });
+
+        addLinkBtn.addEventListener('click', () => {
+            currentData.links.push({ label: 'New Link', url: 'https://example.com', icon: '🔗' });
+            populateForm();
+        });
+
+        bioForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            currentData.profileImageUrl = document.getElementById('profileImageUrl').value;
+            currentData.fullName = document.getElementById('fullName').value;
+            currentData.jobTitle = document.getElementById('jobTitle').value;
+            currentData.tagline = document.getElementById('tagline').value;
+            currentData.ctaEmail = document.getElementById('ctaEmail').value;
+
+            currentData.links = [];
+            document.querySelectorAll('.link-item').forEach(item => {
+                const label = item.querySelector('.link-label').value;
+                const url = item.querySelector('.link-url').value;
+                const icon = item.querySelector('.link-icon-input').value;
+
+                if (label && url) {
+                    currentData.links.push({ label, url, icon });
+                }
+            });
+
+            saveData();
+            renderProfile();
+            builderOverlay.classList.remove('active');
+        });
+
+        loadData();
+    </script>
+</body>
+</html>
